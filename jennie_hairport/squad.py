@@ -57,6 +57,10 @@ def initiate_transaction(
         "transaction_ref": transaction_ref,
         "callback_url": callback_url,
         "customer_name": customer_name,
+        # Passes Squad's transaction fee on to the customer instead of deducting it
+        # from what gets settled to the merchant, so the order's full amount is what
+        # actually lands in the account.
+        "pass_charge": True,
     }
 
     try:
