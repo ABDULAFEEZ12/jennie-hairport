@@ -21,6 +21,6 @@ services:
       - key: SQUAD_PUBLIC_KEY
         sync: false
       - key: SQUAD_ENV
-        value: sandbox
+        value: live
       - key: SITE_BASE_URL
         sync: false
