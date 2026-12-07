@@ -1,6 +1,20 @@
 {% extends "base.html" %}
 {% block title %}{{ 'Payment Successful' if status == 'success' else 'Payment Status' }} | {{ SITE.name }}{% endblock %}
 
+{% block extra_head %}
+{% if just_paid %}
+<script>
+  snaptr('track', 'PURCHASE', {
+    price: {{ order.amount|tojson }},
+    currency: 'NGN',
+    transaction_id: {{ order.reference|tojson }},
+    item_ids: {{ order.items|map(attribute='product_id')|list|tojson }},
+    number_items: {{ order.items|sum(attribute='quantity') }}
+  });
+</script>
+{% endif %}
+{% endblock %}
+
 {% block content %}
 <div class="result-card">
   {% if status == 'success' %}

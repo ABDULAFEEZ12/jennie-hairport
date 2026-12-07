@@ -31,6 +31,18 @@
     else cart.push(Object.assign({ quantity }, item));
     saveCart(cart);
     openDrawer();
+    trackAddToCart(item, quantity);
+  }
+
+  // Snap Pixel (loaded in base.html). Skipped if the pixel is unavailable.
+  function trackAddToCart(item, quantity) {
+    if (typeof window.snaptr !== "function") return;
+    window.snaptr("track", "ADD_CART", {
+      price: item.price * quantity,
+      currency: "NGN",
+      item_ids: [item.id],
+      number_items: quantity,
+    });
   }
 
   function removeItem(id, length) {
