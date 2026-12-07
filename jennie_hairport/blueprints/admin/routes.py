@@ -202,6 +202,12 @@ def orders():
     return render_template("admin/orders.html", orders=data.get_orders())
 
 
+@admin_bp.route("/subscribers")
+@admin_required
+def subscribers():
+    return render_template("admin/subscribers.html", subscribers=data.get_subscribers())
+
+
 @admin_bp.route("/messages")
 @admin_required
 def messages():

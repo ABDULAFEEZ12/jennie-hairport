@@ -1,4 +1,19 @@
 <footer class="site-footer">
+  <div class="container footer-signup">
+    <div>
+      <h4>Get New Arrivals First</h4>
+      <p>Leave your email and we'll send you news about new stock and offers. Message us any time to be removed.</p>
+    </div>
+    <form data-signup-form novalidate>
+      <div class="footer-signup__row">
+        <input type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required>
+        <input type="text" name="website" class="footer-signup__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn btn-sm footer-signup__btn">Sign Up</button>
+      </div>
+      <p class="footer-signup__status" data-signup-status aria-live="polite"></p>
+    </form>
+  </div>
+
   <div class="container footer-grid">
     <div class="footer-brand">
       {% if logo_url %}

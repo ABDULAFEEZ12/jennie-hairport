@@ -653,6 +653,16 @@ input:focus, textarea:focus, select:focus { border-color: var(--gold-500); }
    Footer
    ========================================================================== */
 .site-footer { background: var(--burgundy-950); color: var(--cream-100); }
+.footer-signup { display: grid; gap: 1.25rem; padding-top: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--burgundy-800); }
+@media (min-width: 768px) { .footer-signup { grid-template-columns: 1fr 1fr; align-items: center; } }
+.footer-signup h4 { color: var(--gold-500); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+.footer-signup p { font-size: 0.88rem; color: rgba(248,240,227,0.7); line-height: 1.6; }
+.footer-signup__row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.footer-signup__row input[type="email"] { flex: 1 1 14rem; min-width: 0; border-radius: 999px; padding: 0.55rem 1.15rem; color: var(--ink-900); }
+.footer-signup__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.footer-signup__btn { background: var(--gold-500); color: var(--burgundy-950); }
+.footer-signup__btn:hover { background: var(--gold-300); }
+.footer-signup__status { margin-top: 0.5rem; min-height: 1.4em; }
 .footer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; padding: 4rem 0 3rem; }
 @media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1.2fr; } }
 .footer-grid h4 { color: var(--gold-500); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }

@@ -28,6 +28,7 @@ def init_mongo(app):
 
     _db.products.create_index("slug", unique=True)
     _db.orders.create_index("reference", unique=True)
+    _db.subscribers.create_index("email", unique=True)
 
 
 def get_db():
@@ -52,3 +53,7 @@ def orders_collection():
 
 def messages_collection():
     return get_db().messages
+
+
+def subscribers_collection():
+    return get_db().subscribers

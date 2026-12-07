@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 
-from .extensions import products_collection, orders_collection, messages_collection
+from .extensions import products_collection, orders_collection, messages_collection, subscribers_collection
 from .models import ProductDoc, OrderDoc, MessageDoc, safe_object_id
 
 
@@ -180,3 +180,19 @@ def get_messages():
 
 def mark_all_messages_read():
     messages_collection().update_many({"read": False}, {"$set": {"read": True}})
+
+
+# ---------------------------------------------------------------------------
+# Email subscribers
+# ---------------------------------------------------------------------------
+
+def add_subscriber(email: str) -> bool:
+    """Saves the email once. Returns True only if it wasn't already on the list."""
+    result = subscribers_collection().update_one(
+        {"email": email}, {"$setOnInsert": {"email": email, "created_at": _utcnow()}}, upsert=True
+    )
+    return result.upserted_id is not None
+
+
+def get_subscribers():
+    return list(subscribers_collection().find().sort("created_at", -1))

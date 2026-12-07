@@ -1,4 +1,5 @@
 import os
+import re
 
 from flask import Blueprint, render_template, request, jsonify, abort, url_for, current_app
 
@@ -116,6 +117,22 @@ def contact():
         return jsonify({"message": "Message sent successfully."})
 
     return render_template("contact.html")
+
+
+@main_bp.route("/api/subscribe", methods=["POST"])
+def api_subscribe():
+    body = request.get_json(silent=True) or {}
+    thanks = "Thanks, you're on the list."
+
+    # "website" is a hidden field people never see; only bots fill it in.
+    if body.get("website"):
+        return jsonify({"message": thanks, "new": False})
+
+    email = str(body.get("email") or "").strip().lower()
+    if len(email) > 200 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        return jsonify({"message": "Please enter a valid email address."}), 400
+
+    return jsonify({"message": thanks, "new": data.add_subscriber(email)})
 
 
 @main_bp.route("/api/checkout", methods=["POST"])

@@ -199,3 +199,34 @@
     });
   });
 })();
+
+// ---- Footer email sign-up ----
+(function () {
+  const form = document.querySelector("[data-signup-form]");
+  if (!form) return;
+  const status = form.querySelector("[data-signup-status]");
+  const button = form.querySelector("button");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    button.disabled = true;
+    status.textContent = "";
+    try {
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: form.elements.email.value.trim(), website: form.elements.website.value }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message);
+      status.textContent = data.message;
+      form.reset();
+      // Snap Pixel: count only emails that weren't already on the list.
+      if (data.new && typeof window.snaptr === "function") window.snaptr("track", "SIGN_UP");
+    } catch (err) {
+      status.textContent = err.message || "Something went wrong. Please try again.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();

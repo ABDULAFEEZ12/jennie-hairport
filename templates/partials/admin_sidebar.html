@@ -6,6 +6,7 @@
       <a href="{{ url_for('admin.products') }}" class="{{ 'active' if request.endpoint and request.endpoint.startswith('admin.') and 'product' in request.endpoint }}">Products</a>
       <a href="{{ url_for('admin.orders') }}" class="{{ 'active' if request.endpoint == 'admin.orders' }}">Orders</a>
       <a href="{{ url_for('admin.messages') }}" class="{{ 'active' if request.endpoint == 'admin.messages' }}">Messages</a>
+      <a href="{{ url_for('admin.subscribers') }}" class="{{ 'active' if request.endpoint == 'admin.subscribers' }}">Subscribers</a>
     </nav>
   </div>
   <a href="{{ url_for('admin.logout') }}" style="font-size:0.9rem;font-weight:600;color:var(--ink-500);">Log Out</a>
