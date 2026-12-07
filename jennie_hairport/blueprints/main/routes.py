@@ -142,19 +142,34 @@ def api_checkout():
     if "@" not in email:
         return jsonify({"message": "Please enter a valid email address."}), 400
 
+    # Prices and names come from the product catalogue, never from the browser: the cart
+    # lives in localStorage, so anything it sends can be edited by the customer.
     amount = 0
     order_items = []
     for item in items:
         try:
-            price = int(item["price"])
             quantity = max(1, int(item.get("quantity", 1)))
-        except (KeyError, TypeError, ValueError):
-            continue
+            product = data.get_product_by_id(item.get("id"))
+        except (AttributeError, TypeError, ValueError):
+            product = None
+        if not product or product.get("stock_status") == "sold-out":
+            return (
+                jsonify(
+                    {
+                        "message": (
+                            "An item in your bag is no longer available. Please remove it "
+                            "and add it again from the shop."
+                        )
+                    }
+                ),
+                400,
+            )
+        price = int(product.price)
         amount += price * quantity
         order_items.append(
             {
-                "product_id": item.get("id"),
-                "name": str(item.get("name", "Product"))[:200],
+                "product_id": product.id,
+                "name": product.name[:200],
                 "price": price,
                 "quantity": quantity,
                 "length": item.get("length"),
