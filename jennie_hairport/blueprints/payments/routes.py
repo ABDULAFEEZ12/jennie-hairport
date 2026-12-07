@@ -34,17 +34,11 @@ def callback():
         current_app.logger.error("Squad verify failed for order %s: %s", order.reference, exc)
         status = "pending"
 
-    # True only on the request that first marks the order paid, so refreshing or
-    # revisiting this page doesn't report the same purchase to Snapchat twice.
-    just_paid = False
     if status == "success" and order.get("payment_status") != "success":
         data.update_order_status(order.reference, "success", paid_at=datetime.now(timezone.utc))
         order = data.get_order_by_reference(order.reference)
-        just_paid = True
     elif status in ("failed", "abandoned"):
         data.update_order_status(order.reference, status)
         order = data.get_order_by_reference(order.reference)
 
-    return render_template(
-        "payment_result.html", order=order, status=order.get("payment_status"), just_paid=just_paid
-    )
+    return render_template("payment_result.html", order=order, status=order.get("payment_status"))

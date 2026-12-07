@@ -2,12 +2,15 @@
 {% block title %}{{ 'Payment Successful' if status == 'success' else 'Payment Status' }} | {{ SITE.name }}{% endblock %}
 
 {% block extra_head %}
-{% if just_paid %}
+{% if status == 'success' %}
 <script>
+  // Sent on every view, so a first page load that fails to reach Snapchat can be retried
+  // by refreshing. Snapchat uses the order reference below to ignore repeats.
   snaptr('track', 'PURCHASE', {
     price: {{ order.amount|tojson }},
     currency: 'NGN',
     transaction_id: {{ order.reference|tojson }},
+    client_dedup_id: {{ order.reference|tojson }},
     item_ids: {{ order.items|map(attribute='product_id')|list|tojson }},
     number_items: {{ order.items|sum(attribute='quantity') }}
   });
