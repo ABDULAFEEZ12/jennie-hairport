@@ -34,15 +34,24 @@
     trackAddToCart(item, quantity);
   }
 
-  // Snap Pixel (loaded in base.html). Skipped if the pixel is unavailable.
+  // Snap and Meta pixels (loaded in base.html). Each is skipped if unavailable.
   function trackAddToCart(item, quantity) {
-    if (typeof window.snaptr !== "function") return;
-    window.snaptr("track", "ADD_CART", {
-      price: item.price * quantity,
-      currency: "NGN",
-      item_ids: [item.id],
-      number_items: quantity,
-    });
+    if (typeof window.snaptr === "function") {
+      window.snaptr("track", "ADD_CART", {
+        price: item.price * quantity,
+        currency: "NGN",
+        item_ids: [item.id],
+        number_items: quantity,
+      });
+    }
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "AddToCart", {
+        value: item.price * quantity,
+        currency: "NGN",
+        content_ids: [item.id],
+        content_type: "product",
+      });
+    }
   }
 
   function removeItem(id, length) {

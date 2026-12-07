@@ -221,8 +221,9 @@
       if (!res.ok) throw new Error(data.message);
       status.textContent = data.message;
       form.reset();
-      // Snap Pixel: count only emails that weren't already on the list.
+      // Snap and Meta pixels: count only emails that weren't already on the list.
       if (data.new && typeof window.snaptr === "function") window.snaptr("track", "SIGN_UP");
+      if (data.new && typeof window.fbq === "function") window.fbq("track", "CompleteRegistration");
     } catch (err) {
       status.textContent = err.message || "Something went wrong. Please try again.";
     } finally {

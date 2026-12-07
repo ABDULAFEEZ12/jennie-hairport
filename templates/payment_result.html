@@ -15,6 +15,26 @@
     number_items: {{ order.items|sum(attribute='quantity') }}
   });
 </script>
+<script>
+  // Meta may count a repeated browser event twice, so this browser remembers a sent order.
+  // It is remembered only once Meta's script has loaded; otherwise a refresh tries again.
+  (function () {
+    var reference = {{ order.reference|tojson }};
+    var key = 'jh_meta_purchase_' + reference;
+    try { if (localStorage.getItem(key)) return; } catch (e) { /* storage unavailable */ }
+    fbq('track', 'Purchase', {
+      value: {{ order.amount|tojson }},
+      currency: 'NGN',
+      content_ids: {{ order.items|map(attribute='product_id')|list|tojson }},
+      content_type: 'product',
+      num_items: {{ order.items|sum(attribute='quantity') }}
+    }, { eventID: reference });
+    window.addEventListener('load', function () {
+      if (!window.fbq.callMethod) return;  // Meta's script was blocked or failed to load
+      try { localStorage.setItem(key, '1'); } catch (e) { /* storage unavailable */ }
+    });
+  })();
+</script>
 {% endif %}
 {% endblock %}
 
